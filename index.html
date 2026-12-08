@@ -18,21 +18,8 @@
 </head>
 
 <body>
-  <!-- Application features will be added here -->
- </<!-- Main game container -->
-  <<!-- Status message showing who currently has the ball -->
-    <p id="game-message">You have the ball! Click a teammate to pass or shoot.</p>
-
-    <!-- Basketball court area -->
-    <div id="court">
-      <!-- Teammate buttons on the court -->
-      <button class="teammate" id="player-alex" data-name="Alex">Alex (Left Wing)</button>
-      <button class="teammate" id="player-maya" data-name="Maya">Maya (Top Key)</button>
-      <button class="teammate" id="player-jordan" data-name="Jordan">Jordan (Right Corner)</button>
-
-      <!-- Button to shoot the basketball -->
-      <button id="shoot-btn">Shoot Basketball</button>
-    </div>
+  <!-- Main game container -->
+  <div id="game-container">
     <!-- Game title -->
     <h1>Teamwork Makes Many Dreams Work</h1>
 
@@ -48,5 +35,28 @@
         <p id="belonging-score">0</p>
       </div>
     </div>
-  </div>>
+
+    <!-- Status message showing who currently has the ball -->
+    <p id="game-message">You have the ball! Click a teammate to pass or shoot.</p>
+
+    <!-- Basketball court area -->
+    <div id="court">
+      <!-- Teammate buttons on the court -->
+      <button class="teammate" id="player-alex" data-name="Alex">Alex (Left Wing)</button>
+      <button class="teammate" id="player-maya" data-name="Maya">Maya (Top Key)</button>
+      <button class="teammate" id="player-jordan" data-name="Jordan">Jordan (Right Corner)</button>
+
+      <!-- Button to shoot the basketball -->
+      <button id="shoot-btn">Shoot Basketball</button>
+    </div>
+
+    <!-- Sportsmanship Challenge box (hidden until a basket is scored) -->
+    <div id="challenge-box" class="hidden">
+      <h3>Sportsmanship Moment!</h3>
+      <p id="challenge-question"></p>
+      <button id="choice-kind"></button>
+      <button id="choice-selfish"></button>
+    </div>
+  </div>
+</body>
 </html>

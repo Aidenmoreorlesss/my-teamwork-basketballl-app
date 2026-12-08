@@ -36,6 +36,7 @@ function passBall(event) {
 teammateButtons.forEach(function(button) {
   button.addEventListener("click", passBall);
 });
+
 // Select the basket score display and shoot button from HTML
 const basketDisplay = document.getElementById("basket-score");
 const shootButton = document.getElementById("shoot-btn");
@@ -66,3 +67,68 @@ function shootBall() {
 // EVENT LISTENER:
 // Run shootBall when the Shoot Basketball button is clicked
 shootButton.addEventListener("click", shootBall);
+
+// Select the challenge box elements from HTML
+const challengeBox = document.getElementById("challenge-box");
+const challengeQuestion = document.getElementById("challenge-question");
+const choiceKindBtn = document.getElementById("choice-kind");
+const choiceSelfishBtn = document.getElementById("choice-selfish");
+
+// ARRAY OF OBJECTS:
+// Stores sportsmanship scenarios for middle school players
+const challenges = [
+  {
+    question: "Sam is sitting alone on the bench looking nervous. What do you do?",
+    kindText: "Invite Sam into the game (+5 Belonging)",
+    selfishText: "Ignore Sam and keep playing"
+  },
+  {
+    question: "A player on the other team trips and drops the ball. What do you do?",
+    kindText: "Help them up and check if they are okay (+5 Belonging)",
+    selfishText: "Laugh and grab the ball"
+  },
+  {
+    question: "Maya missed an easy shot and looks embarrassed. What do you say?",
+    kindText: "Say 'Nice try Maya, you'll get the next one!' (+5 Belonging)",
+    selfishText: "Roll your eyes and stop passing to her"
+  }
+];
+
+let currentChallengeIndex = 0;
+
+// FUNCTION:
+// Shows a sportsmanship challenge on the screen
+function showChallenge() {
+  const current = challenges[currentChallengeIndex];
+  challengeQuestion.textContent = current.question;
+  choiceKindBtn.textContent = current.kindText;
+  choiceSelfishBtn.textContent = current.selfishText;
+
+  // Make the challenge box visible
+  challengeBox.classList.remove("hidden");
+}
+
+// Show a challenge every time the player shoots!
+shootButton.addEventListener("click", showChallenge);
+
+// EVENT LISTENER:
+// Runs when the player picks the kind, inclusive option
+choiceKindBtn.addEventListener("click", function() {
+  belongingPoints = belongingPoints + 5;
+  belongingDisplay.textContent = belongingPoints;
+  messageDisplay.textContent = "Amazing sportsmanship! Everyone feels welcome (+5 Belonging Points)!";
+  challengeBox.classList.add("hidden");
+
+  // Move to the next challenge for next time
+  currentChallengeIndex = (currentChallengeIndex + 1) % challenges.length;
+});
+
+// EVENT LISTENER:
+// Runs when the player picks the unhelpful option
+choiceSelfishBtn.addEventListener("click", function() {
+  messageDisplay.textContent = "Oops! Leaving people out hurts team spirit. Try encouraging your teammates next time!";
+  challengeBox.classList.add("hidden");
+
+  // Move to the next challenge for next time
+  currentChallengeIndex = (currentChallengeIndex + 1) % challenges.length;
+});
