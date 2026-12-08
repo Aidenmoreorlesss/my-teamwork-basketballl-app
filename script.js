@@ -36,3 +36,33 @@ function passBall(event) {
 teammateButtons.forEach(function(button) {
   button.addEventListener("click", passBall);
 });
+// Select the basket score display and shoot button from HTML
+const basketDisplay = document.getElementById("basket-score");
+const shootButton = document.getElementById("shoot-btn");
+
+// FUNCTION:
+// Runs when the player clicks the Shoot Basketball button.
+function shootBall() {
+  // Check if all 3 teammates have been included before shooting
+  if (includedTeammates.length === 3) {
+    // Teamwork Shot Bonus: 3 Basket Points + 2 Belonging Points!
+    basketPoints = basketPoints + 3;
+    belongingPoints = belongingPoints + 2;
+    messageDisplay.textContent = "SWISH! Everyone got the ball! Teamwork 3-Pointer (+3 Basket, +2 Belonging)!";
+  } else {
+    // Regular Shot: 2 Basket Points
+    basketPoints = basketPoints + 2;
+    messageDisplay.textContent = "Nice shot! (+2 Basket Points). Tip: Pass to all 3 teammates first for a Teamwork Bonus!";
+  }
+
+  // Update both scores on the screen
+  basketDisplay.textContent = basketPoints;
+  belongingDisplay.textContent = belongingPoints;
+
+  // Reset the list of included teammates for the next possession
+  includedTeammates = [];
+}
+
+// EVENT LISTENER:
+// Run shootBall when the Shoot Basketball button is clicked
+shootButton.addEventListener("click", shootBall);
