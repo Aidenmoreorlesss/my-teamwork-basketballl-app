@@ -69,3 +69,10 @@ button {
   font-weight: bold;
   margin-right: 10px;
 }
+
+/* Highlights teammates who have received the ball on the current play */
+.teammate.included {
+  background-color: #2ec4b6;
+  color: white;
+  font-weight: bold;
+}

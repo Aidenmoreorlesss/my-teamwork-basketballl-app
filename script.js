@@ -21,6 +21,8 @@ function passBall(event) {
   // Check if this is the first time passing to this teammate
   if (!includedTeammates.includes(teammateName)) {
     includedTeammates.push(teammateName);
+    // Highlight the teammate's button so the player sees they are included
+    event.target.classList.add("included");
     belongingPoints = belongingPoints + 2; // Bonus points for including someone new!
     messageDisplay.textContent = "Awesome! You included " + teammateName + " (+3 Belonging Points)!";
   } else {
@@ -62,6 +64,11 @@ function shootBall() {
 
   // Reset the list of included teammates for the next possession
   includedTeammates = [];
+
+  // Remove the green highlight from all teammate buttons for the next play
+  teammateButtons.forEach(function(button) {
+    button.classList.remove("included");
+  });
 }
 
 // EVENT LISTENER:
