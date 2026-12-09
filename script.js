@@ -139,3 +139,48 @@ choiceSelfishBtn.addEventListener("click", function() {
   // Move to the next challenge for next time
   currentChallengeIndex = (currentChallengeIndex + 1) % challenges.length;
 });
+
+// Select the winning screen and Play Again button from HTML
+const winScreen = document.getElementById("win-screen");
+const playAgainBtn = document.getElementById("play-again-btn");
+const courtArea = document.getElementById("court");
+
+// FUNCTION:
+// Checks if the player has reached 10 Basket Points and 15 Belonging Points
+function checkWin() {
+  if (basketPoints >= 10 && belongingPoints >= 15) {
+    courtArea.classList.add("hidden");
+    challengeBox.classList.add("hidden");
+    winScreen.classList.remove("hidden");
+    messageDisplay.textContent = "Congratulations! You built a winning, inclusive team!";
+  }
+}
+
+// Check for a win after shooting or answering a sportsmanship challenge
+shootButton.addEventListener("click", checkWin);
+choiceKindBtn.addEventListener("click", checkWin);
+choiceSelfishBtn.addEventListener("click", checkWin);
+
+// FUNCTION:
+// Resets the game so the player can play another round
+function resetGame() {
+  basketPoints = 0;
+  belongingPoints = 0;
+  includedTeammates = [];
+
+  basketDisplay.textContent = 0;
+  belongingDisplay.textContent = 0;
+  messageDisplay.textContent = "You have the ball! Click a teammate to pass or shoot.";
+
+  // Remove green highlights from teammate buttons
+  teammateButtons.forEach(function(button) {
+    button.classList.remove("included");
+  });
+
+  // Hide the win screen and show the court again
+  winScreen.classList.add("hidden");
+  courtArea.classList.remove("hidden");
+}
+
+// Run resetGame when Play Again is clicked
+playAgainBtn.addEventListener("click", resetGame);

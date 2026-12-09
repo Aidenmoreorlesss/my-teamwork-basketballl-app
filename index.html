@@ -41,12 +41,32 @@
 
     <!-- Basketball court area -->
     <div id="court">
-      <!-- Teammate buttons on the court -->
-      <button class="teammate" id="player-alex" data-name="Alex">Alex (Left Wing)</button>
-      <button class="teammate" id="player-maya" data-name="Maya">Maya (Top Key)</button>
-      <button class="teammate" id="player-jordan" data-name="Jordan">Jordan (Right Corner)</button>
+      <!-- Hoop and painted key markings -->
+      <div id="hoop-area">
+        <div id="backboard"></div>
+        <div id="rim"></div>
+      </div>
+      <div id="key-box"></div>
+      <div id="three-point-arc"></div>
 
-      <!-- Button to shoot the basketball -->
+      <!-- Teammate player icons positioned on the court -->
+      <button class="teammate" id="player-alex" data-name="Alex">
+        <span class="player-icon">🏀</span>
+        <span class="player-label">Alex<br>(Left Wing)</span>
+      </button>
+
+      <button class="teammate" id="player-maya" data-name="Maya">
+        <span class="player-icon">🏀</span>
+        <span class="player-label">Maya<br>(Top Key)</span>
+      </button>
+
+      <button class="teammate" id="player-jordan" data-name="Jordan">
+        <span class="player-icon">🏀</span>
+        <span class="player-label">Jordan<br>(Right Corner)</span>
+      </button>
+
+      <!-- Current player marker and Shoot button -->
+      <div id="you-player">⭐ You</div>
       <button id="shoot-btn">Shoot Basketball</button>
     </div>
 
