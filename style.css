@@ -76,3 +76,20 @@ button {
   color: white;
   font-weight: bold;
 }
+
+/* Styles the Winning Celebration Screen */
+#win-screen {
+  background-color: #d8f3dc;
+  border: 3px solid #2d6a4f;
+  border-radius: 12px;
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 25px;
+}
+
+#play-again-btn {
+  background-color: #2d6a4f;
+  color: white;
+  font-weight: bold;
+  margin-top: 10px;
+}
